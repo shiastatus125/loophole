@@ -6,6 +6,15 @@ All notable changes to Loophalt (formerly Loophole) are documented here.
 
 ### Added
 
+- **XPATH001 ported to Go (fixes #715)** — `xmlquery.Query` /
+  `QueryAll` (expression as second argument) and `xpath.Compile`
+  now fire XPATH001 (high) when the expression is built from user
+  input — a tainted variable, concatenation, or `fmt.Sprintf`.
+  A static literal expression stays silent, as do files without an
+  antchfx import and sinks named only in a comment. Go fixtures
+  extended and covered by selftest; `scan --rules` lists XPATH001
+  with `js,py,php,rb,cs,rs,go`; `CACHE_VERSION` 142.
+
 - **TMO001 ported to JavaScript (fixes #857)** — Node
   `http.createServer(...)` / `https.createServer(...)` / `new
   http.Server(...)` followed by `.listen(...)` now fires TMO001
