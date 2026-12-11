@@ -185,3 +185,10 @@ file_get_contents($p); // clean: sanitize() may validate
 session_id('fixed-server-side-id'); // SES001-safe: literal session ID
 $current = session_id(); // SES001-safe: getter form, no argument
 session_regenerate_id(true); // SES001-safe: rotation is the fix, not the hole
+
+// --- Issue #973: narrow VerifyCsrfToken exceptions stay clean (CSRF002-safe) ---
+class VerifyCsrfToken extends Middleware {
+    protected $except = ['stripe/webhook', 'api/health']; // CSRF002-safe: specific URIs
+}
+// protected $except = ['*']; // CSRF002-safe: commented out
+$csrfNote = "protected $except = ['*'];"; // CSRF002-safe: string only
