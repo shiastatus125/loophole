@@ -470,3 +470,13 @@ fn xss005_tera_safe_page(xss_name: &str, xss_bio: &str) {
     // tera.render_str("{{ xss_name | safe }}", &ctx);
     let _example = "{{ xss_name | safe }}";
 }
+
+// SES001-safe (issue #1076): cycle_id() rotates the session ID
+// before the identity insert; the commented-out and string-literal
+// inserts below must also stay silent.
+async fn login_rotated(session: Session, user: User) {
+    session.cycle_id().await.unwrap();
+    session.insert("user_id", user.id).await.unwrap();
+    // session.insert("user_id", user.id)
+    let _note = "session.insert(\"user_id\", user.id)";
+}
