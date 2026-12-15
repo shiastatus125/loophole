@@ -565,3 +565,9 @@ fn xss005_tera_one_off(xss_bio: &str) {
 struct Xss005Page {
     xss_title: String,
 }
+
+// SES001 (issue #1076): tower-sessions login inserts the identity
+// without cycle_id() first, so the pre-login session ID survives.
+async fn login(session: Session, user: User) {
+    session.insert("user_id", user.id).await.unwrap(); // SES001
+}
